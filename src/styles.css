@@ -1,0 +1,17 @@
+:root { --sidebar-width: 300px; }
+* { box-sizing: border-box; }
+body,html,#root { height: 100%; margin:0; font-family: Inter, Arial, sans-serif; }
+.app-root { display:flex; height:100vh; }
+.sidebar {
+  width: var(--sidebar-width);
+  padding:18px;
+  background:#f6f7fb;
+  border-right:1px solid #e0e6f0;
+  overflow-y:auto;
+}
+.canvas-wrap { flex:1; position:relative; background:#dfe7f2; }
+.controls h2 { margin:0 0 12px 0; }
+label { display:block; margin:10px 0 4px; font-size:13px; }
+input[type="number"], select { width:100%; padding:8px; border-radius:4px; border:1px solid #ccc; }
+button { margin-top:10px; padding:8px 10px; border-radius:6px; border:1px solid #d0a; background:white; }
+.footer { margin-top:18px; font-size:12px; color:#666; }

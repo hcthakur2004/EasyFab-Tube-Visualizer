@@ -1,0 +1,53 @@
+{
+  "name": "easyfab-vite-electron",
+  "version": "1.0.0",
+  "description": "EasyFab Tube Visualizer - Vite + React + Three.js + Electron",
+  "author": "Harish Chandra Thakur",
+  "private": true,
+  "scripts": {
+    "dev:web": "vite",
+    "dev:electron": "electron .",
+    "dev": "concurrently \"npm:dev:web\" \"wait-on http://localhost:5173 && npm:dev:electron\"",
+    "build:web": "vite build",
+    "preview": "vite preview",
+    "postbuild": "electron-builder install-app-deps",
+    "dist": "npm run build:web && electron-builder --win nsis",
+    "clean": "rimraf dist node_modules"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "three": "^0.158.0",
+    "@react-three/fiber": "^8.12.0",
+    "@react-three/drei": "^9.46.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "electron": "^26.0.0",
+    "electron-builder": "^24.6.0",
+    "concurrently": "^8.0.0",
+    "wait-on": "^7.0.0",
+    "rimraf": "^5.0.0"
+  },
+  "build": {
+    "appId": "com.easyfab.tubevisualizer",
+    "productName": "EasyFab Tube Visualizer",
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    }
+  }
+}
